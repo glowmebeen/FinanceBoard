@@ -1,0 +1,234 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinanceBoard — Учёт финансов</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script type="module" src="js/main.js"></script>
+</head>
+<body>
+
+    <div class="app">
+
+        <!-- Боковая панель -->
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">F</div>
+                <span>FinanceBoard</span>
+            </div>
+
+            <div class="menu-title">МЕНЮ</div>
+
+            <nav class="navigation">
+                <a href="#dashboard" class="nav-link active">
+                    <span>▦</span> Главная
+                </a>
+                <a href="#transactions" class="nav-link">
+                    <span>⇄</span> Операции
+                </a>
+                <a href="#statistics" class="nav-link">
+                    <span>▥</span> Статистика
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="user-avatar">Н</div>
+                <div>
+                    <strong>Мой аккаунт</strong>
+                    <small>Личный кабинет</small>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Основная часть -->
+        <main class="main-content" id="dashboard">
+
+            <header class="topbar">
+                <div>
+                    <h1>Главная панель</h1>
+                    <p id="current-date">Обзор ваших финансов</p>
+                </div>
+
+                <div class="topbar-right">
+                    <span class="status-dot"></span>
+                    <span>Личный бюджет</span>
+                </div>
+            </header>
+
+            <!-- Карточки финансов -->
+            <section class="summary-grid">
+
+                <article class="summary-card balance-card">
+                    <div class="card-heading">
+                        <span>Общий баланс</span>
+                        <span class="card-icon">◈</span>
+                    </div>
+                    <h2>125 450 ₽</h2>
+                    <p class="positive">Ваш текущий баланс</p>
+                </article>
+
+                <article class="summary-card">
+                    <div class="card-heading">
+                        <span>Доходы</span>
+                        <span class="card-icon income-icon">↗</span>
+                    </div>
+                    <h2>180 000 ₽</h2>
+                    <p class="positive">За текущий месяц</p>
+                </article>
+
+                <article class="summary-card">
+                    <div class="card-heading">
+                        <span>Расходы</span>
+                        <span class="card-icon expense-icon">↘</span>
+                    </div>
+                    <h2>54 550 ₽</h2>
+                    <p class="negative">За текущий месяц</p>
+                </article>
+
+            </section>
+
+            <!-- График -->
+            <section class="content-grid">
+
+                <article class="panel chart-panel" id="statistics">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Динамика расходов</h3>
+                            <p>Пример расходов за неделю</p>
+                        </div>
+                        <span class="period-label">Эта неделя</span>
+                    </div>
+
+                    <div class="chart">
+                        <div class="chart-column">
+                            <div class="bar" style="height: 45%"></div>
+                            <span>Пн</span>
+                        </div>
+                        <div class="chart-column">
+                            <div class="bar" style="height: 70%"></div>
+                            <span>Вт</span>
+                        </div>
+                        <div class="chart-column">
+                            <div class="bar" style="height: 35%"></div>
+                            <span>Ср</span>
+                        </div>
+                        <div class="chart-column">
+                            <div class="bar" style="height: 90%"></div>
+                            <span>Чт</span>
+                        </div>
+                        <div class="chart-column">
+                            <div class="bar" style="height: 55%"></div>
+                            <span>Пт</span>
+                        </div>
+                        <div class="chart-column">
+                            <div class="bar" style="height: 30%"></div>
+                            <span>Сб</span>
+                        </div>
+                        <div class="chart-column">
+                            <div class="bar" style="height: 60%"></div>
+                            <span>Вс</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Категории -->
+                <article class="panel categories-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Категории расходов</h3>
+                            <p>Пример распределения</p>
+                        </div>
+                    </div>
+
+                    <div class="category-item">
+                        <span class="category-dot food"></span>
+                        <span>Продукты</span>
+                        <strong>35%</strong>
+                    </div>
+
+                    <div class="category-item">
+                        <span class="category-dot transport"></span>
+                        <span>Транспорт</span>
+                        <strong>25%</strong>
+                    </div>
+
+                    <div class="category-item">
+                        <span class="category-dot shopping"></span>
+                        <span>Покупки</span>
+                        <strong>25%</strong>
+                    </div>
+
+                    <div class="category-item">
+                        <span class="category-dot other"></span>
+                        <span>Другое</span>
+                        <strong>15%</strong>
+                    </div>
+                </article>
+
+            </section>
+
+            <!-- Последние операции -->
+            <section class="panel transactions-panel" id="transactions">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Последние операции</h3>
+                        <p>История ваших финансовых операций</p>
+                    </div>
+                    <span class="period-label">Демонстрационные данные</span>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Операция</th>
+                                <th>Категория</th>
+                                <th>Дата</th>
+                                <th>Сумма</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td>Покупка продуктов</td>
+                                <td>Продукты</td>
+                                <td>15.12.2026</td>
+                                <td class="negative">−2 500 ₽</td>
+                            </tr>
+
+                            <tr>
+                                <td>Заработная плата</td>
+                                <td>Доход</td>
+                                <td>14.12.2026</td>
+                                <td class="positive">+45 000 ₽</td>
+                            </tr>
+
+                            <tr>
+                                <td>Поездка на такси</td>
+                                <td>Транспорт</td>
+                                <td>13.12.2026</td>
+                                <td class="negative">−650 ₽</td>
+                            </tr>
+
+                            <tr>
+                                <td>Покупка одежды</td>
+                                <td>Покупки</td>
+                                <td>12.12.2026</td>
+                                <td class="negative">−4 200 ₽</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <footer>
+                FinanceBoard © 2026. Личный финансовый помощник.
+            </footer>
+
+        </main>
+    </div>
+
+</body>
+</html>
