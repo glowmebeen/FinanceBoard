@@ -101,7 +101,7 @@ FinanceBoard/
 Проект размещён с использованием GitHub Pages.
 
 Ссылка на приложение:  
-https://github.com/glowmebeen/FinanceBoard/
+https://glowmebeen.github.io/FinanceBoard/
 
 Автор:
 Шаров Никита Валериевич
