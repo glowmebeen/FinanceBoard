@@ -1,234 +1,149 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FinanceBoard — Учёт финансов</title>
-    <link rel="stylesheet" href="css/style.css">
-    <script type="module" src="js/main.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10131b">
+  <title>FinanceBoard — управление финансами</title>
+  <link rel="stylesheet" href="./css/style.css">
+  <script type="module" src="./js/main.js"></script>
 </head>
 <body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="FinanceBoard">
+        <span class="brand-mark">F</span><span>Finance<span class="brand-light">Board</span></span>
+      </a>
+      <div class="side-label">РАБОЧЕЕ ПРОСТРАНСТВО</div>
+      <nav class="side-nav" aria-label="Основная навигация">
+        <a class="nav-link active" href="#overview"><span class="nav-icon">▦</span>Обзор</a>
+        <a class="nav-link" href="#transactions"><span class="nav-icon">↕</span>Операции</a>
+        <a class="nav-link" href="#statistics"><span class="nav-icon">▥</span>Статистика</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card">
+          <div class="help-icon">?</div>
+          <strong>Контролируй финансы</strong>
+          <p>Добавляй операции и следи за расходами в одном месте.</p>
+        </div>
+        <div class="profile">
+          <div class="avatar">U</div>
+          <div><strong>Мой профиль</strong><small>Личный кабинет</small></div>
+          <span class="profile-dots">•••</span>
+        </div>
+      </div>
+    </aside>
 
-    <div class="app">
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">ЛИЧНЫЕ ФИНАНСЫ</div>
+          <h1>Обзор</h1>
+          <p class="muted" id="current-date">Управляй своими деньгами</p>
+        </div>
+        <button class="primary-btn" id="open-add-modal" type="button"><span>＋</span> Добавить операцию</button>
+      </header>
 
-        <!-- Боковая панель -->
-        <aside class="sidebar">
-            <div class="logo">
-                <div class="logo-icon">F</div>
-                <span>FinanceBoard</span>
-            </div>
+      <section class="summary-grid" id="overview" aria-label="Сводка финансов">
+        <article class="summary-card balance-card">
+          <div class="card-top"><span>Общий баланс</span><span class="summary-icon">₽</span></div>
+          <div class="summary-value" id="total-balance">0 ₽</div>
+          <div class="summary-foot"><span class="status-dot"></span><span>Текущий остаток</span></div>
+        </article>
+        <article class="summary-card">
+          <div class="card-top"><span>Доходы за месяц</span><span class="summary-icon income-icon">↗</span></div>
+          <div class="summary-value income-text" id="monthly-income">0 ₽</div>
+          <div class="summary-foot">Поступления в этом месяце</div>
+        </article>
+        <article class="summary-card">
+          <div class="card-top"><span>Расходы за месяц</span><span class="summary-icon expense-icon">↘</span></div>
+          <div class="summary-value expense-text" id="monthly-expenses">0 ₽</div>
+          <div class="summary-foot">Траты в этом месяце</div>
+        </article>
+        <article class="summary-card">
+          <div class="card-top"><span>Операций</span><span class="summary-icon">≋</span></div>
+          <div class="summary-value" id="transaction-count">0</div>
+          <div class="summary-foot">Всего записей</div>
+        </article>
+      </section>
 
-            <div class="menu-title">МЕНЮ</div>
+      <section class="content-grid">
+        <article class="panel budget-panel">
+          <div class="panel-heading">
+            <div><h2>Месячный бюджет</h2><p class="muted">Контроль расходов за текущий месяц</p></div>
+            <button class="text-btn" id="edit-budget" type="button">Изменить</button>
+          </div>
+          <div class="budget-numbers"><strong id="budget-spent">0 ₽</strong><span>из <span id="budget-total">50 000 ₽</span></span></div>
+          <div class="progress-track"><div class="progress-fill" id="budget-progress"></div></div>
+          <div class="budget-bottom"><span id="budget-remaining">Осталось 50 000 ₽</span><span id="budget-percent">0%</span></div>
+          <p class="budget-hint" id="budget-hint">Добавляй расходы, чтобы отслеживать бюджет.</p>
+        </article>
 
-            <nav class="navigation">
-                <a href="#dashboard" class="nav-link active">
-                    <span>▦</span> Главная
-                </a>
-                <a href="#transactions" class="nav-link">
-                    <span>⇄</span> Операции
-                </a>
-                <a href="#statistics" class="nav-link">
-                    <span>▥</span> Статистика
-                </a>
-            </nav>
+        <article class="panel quick-panel">
+          <div class="panel-heading"><div><h2>Быстрое действие</h2><p class="muted">Добавь новую запись</p></div></div>
+          <div class="quick-actions">
+            <button class="quick-action income-action" data-quick-type="income" type="button"><span>＋</span><strong>Добавить доход</strong><small>Зарплата, перевод и другое</small></button>
+            <button class="quick-action expense-action" data-quick-type="expense" type="button"><span>－</span><strong>Добавить расход</strong><small>Покупки, счета и другое</small></button>
+          </div>
+        </article>
+      </section>
 
-            <div class="sidebar-bottom">
-                <div class="user-avatar">Н</div>
-                <div>
-                    <strong>Мой аккаунт</strong>
-                    <small>Личный кабинет</small>
-                </div>
-            </div>
-        </aside>
+      <section class="content-grid lower-grid" id="statistics">
+        <article class="panel chart-panel">
+          <div class="panel-heading"><div><h2>Расходы за неделю</h2><p class="muted">Распределение по дням</p></div><span class="mini-tag">7 дней</span></div>
+          <div class="weekly-chart" id="weekly-chart" aria-label="График расходов за неделю"></div>
+        </article>
+        <article class="panel categories-panel">
+          <div class="panel-heading"><div><h2>Категории расходов</h2><p class="muted">Структура трат за месяц</p></div></div>
+          <div id="category-stats" class="category-stats"><p class="empty-note">Пока нет расходов</p></div>
+        </article>
+      </section>
 
-        <!-- Основная часть -->
-        <main class="main-content" id="dashboard">
+      <section class="panel transactions-panel" id="transactions">
+        <div class="panel-heading transactions-heading">
+          <div><h2>Последние операции</h2><p class="muted">История твоих доходов и расходов</p></div>
+          <span class="mini-tag" id="visible-count">0 операций</span>
+        </div>
+        <div class="toolbar">
+          <label class="search-box"><span>⌕</span><input id="search-input" type="search" placeholder="Поиск по операциям..." aria-label="Поиск по операциям"></label>
+          <select id="type-filter" aria-label="Фильтр по типу"><option value="all">Все операции</option><option value="income">Только доходы</option><option value="expense">Только расходы</option></select>
+          <select id="sort-select" aria-label="Сортировка"><option value="newest">Сначала новые</option><option value="oldest">Сначала старые</option><option value="amount-desc">Сначала крупные</option><option value="amount-asc">Сначала мелкие</option></select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ОПЕРАЦИЯ</th><th>КАТЕГОРИЯ</th><th>ДАТА</th><th>СУММА</th><th></th></tr></thead>
+            <tbody id="transactions-list"><tr><td colspan="5" class="empty-row">Операций пока нет. Добавь первую запись.</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+      <footer class="footer">FinanceBoard <span>•</span> Учёт личных финансов</footer>
+    </main>
+  </div>
 
-            <header class="topbar">
-                <div>
-                    <h1>Главная панель</h1>
-                    <p id="current-date">Обзор ваших финансов</p>
-                </div>
+  <dialog class="modal" id="transaction-modal">
+    <form id="transaction-form" class="modal-card">
+      <div class="modal-heading"><div><div class="eyebrow">НОВАЯ ЗАПИСЬ</div><h2 id="modal-title">Добавить операцию</h2></div><button class="icon-btn" type="button" data-close-modal aria-label="Закрыть">×</button></div>
+      <div class="type-switch"><label><input type="radio" name="type" value="expense" checked><span>Расход</span></label><label><input type="radio" name="type" value="income"><span>Доход</span></label></div>
+      <label class="field-label" for="transaction-title">Название операции</label>
+      <input class="field" id="transaction-title" name="title" type="text" maxlength="60" placeholder="Например, Продукты" required>
+      <div class="field-row">
+        <div><label class="field-label" for="transaction-amount">Сумма, ₽</label><input class="field" id="transaction-amount" name="amount" type="number" min="0.01" step="0.01" placeholder="0" required></div>
+        <div><label class="field-label" for="transaction-date">Дата</label><input class="field" id="transaction-date" name="date" type="date" required></div>
+      </div>
+      <label class="field-label" for="transaction-category">Категория</label>
+      <select class="field" id="transaction-category" name="category"></select>
+      <div class="modal-actions"><button class="secondary-btn" type="button" data-close-modal>Отмена</button><button class="primary-btn" type="submit">Сохранить операцию</button></div>
+    </form>
+  </dialog>
 
-                <div class="topbar-right">
-                    <span class="status-dot"></span>
-                    <span>Личный бюджет</span>
-                </div>
-            </header>
-
-            <!-- Карточки финансов -->
-            <section class="summary-grid">
-
-                <article class="summary-card balance-card">
-                    <div class="card-heading">
-                        <span>Общий баланс</span>
-                        <span class="card-icon">◈</span>
-                    </div>
-                    <h2>125 450 ₽</h2>
-                    <p class="positive">Ваш текущий баланс</p>
-                </article>
-
-                <article class="summary-card">
-                    <div class="card-heading">
-                        <span>Доходы</span>
-                        <span class="card-icon income-icon">↗</span>
-                    </div>
-                    <h2>180 000 ₽</h2>
-                    <p class="positive">За текущий месяц</p>
-                </article>
-
-                <article class="summary-card">
-                    <div class="card-heading">
-                        <span>Расходы</span>
-                        <span class="card-icon expense-icon">↘</span>
-                    </div>
-                    <h2>54 550 ₽</h2>
-                    <p class="negative">За текущий месяц</p>
-                </article>
-
-            </section>
-
-            <!-- График -->
-            <section class="content-grid">
-
-                <article class="panel chart-panel" id="statistics">
-                    <div class="panel-heading">
-                        <div>
-                            <h3>Динамика расходов</h3>
-                            <p>Пример расходов за неделю</p>
-                        </div>
-                        <span class="period-label">Эта неделя</span>
-                    </div>
-
-                    <div class="chart">
-                        <div class="chart-column">
-                            <div class="bar" style="height: 45%"></div>
-                            <span>Пн</span>
-                        </div>
-                        <div class="chart-column">
-                            <div class="bar" style="height: 70%"></div>
-                            <span>Вт</span>
-                        </div>
-                        <div class="chart-column">
-                            <div class="bar" style="height: 35%"></div>
-                            <span>Ср</span>
-                        </div>
-                        <div class="chart-column">
-                            <div class="bar" style="height: 90%"></div>
-                            <span>Чт</span>
-                        </div>
-                        <div class="chart-column">
-                            <div class="bar" style="height: 55%"></div>
-                            <span>Пт</span>
-                        </div>
-                        <div class="chart-column">
-                            <div class="bar" style="height: 30%"></div>
-                            <span>Сб</span>
-                        </div>
-                        <div class="chart-column">
-                            <div class="bar" style="height: 60%"></div>
-                            <span>Вс</span>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Категории -->
-                <article class="panel categories-panel">
-                    <div class="panel-heading">
-                        <div>
-                            <h3>Категории расходов</h3>
-                            <p>Пример распределения</p>
-                        </div>
-                    </div>
-
-                    <div class="category-item">
-                        <span class="category-dot food"></span>
-                        <span>Продукты</span>
-                        <strong>35%</strong>
-                    </div>
-
-                    <div class="category-item">
-                        <span class="category-dot transport"></span>
-                        <span>Транспорт</span>
-                        <strong>25%</strong>
-                    </div>
-
-                    <div class="category-item">
-                        <span class="category-dot shopping"></span>
-                        <span>Покупки</span>
-                        <strong>25%</strong>
-                    </div>
-
-                    <div class="category-item">
-                        <span class="category-dot other"></span>
-                        <span>Другое</span>
-                        <strong>15%</strong>
-                    </div>
-                </article>
-
-            </section>
-
-            <!-- Последние операции -->
-            <section class="panel transactions-panel" id="transactions">
-                <div class="panel-heading">
-                    <div>
-                        <h3>Последние операции</h3>
-                        <p>История ваших финансовых операций</p>
-                    </div>
-                    <span class="period-label">Демонстрационные данные</span>
-                </div>
-
-                <div class="table-wrapper">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Операция</th>
-                                <th>Категория</th>
-                                <th>Дата</th>
-                                <th>Сумма</th>
-                            </tr>
-                        </thead>
-
-                        <tbody>
-                            <tr>
-                                <td>Покупка продуктов</td>
-                                <td>Продукты</td>
-                                <td>15.12.2026</td>
-                                <td class="negative">−2 500 ₽</td>
-                            </tr>
-
-                            <tr>
-                                <td>Заработная плата</td>
-                                <td>Доход</td>
-                                <td>14.12.2026</td>
-                                <td class="positive">+45 000 ₽</td>
-                            </tr>
-
-                            <tr>
-                                <td>Поездка на такси</td>
-                                <td>Транспорт</td>
-                                <td>13.12.2026</td>
-                                <td class="negative">−650 ₽</td>
-                            </tr>
-
-                            <tr>
-                                <td>Покупка одежды</td>
-                                <td>Покупки</td>
-                                <td>12.12.2026</td>
-                                <td class="negative">−4 200 ₽</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </section>
-
-            <footer>
-                FinanceBoard © 2026. Личный финансовый помощник.
-            </footer>
-
-        </main>
-    </div>
-
+  <dialog class="modal" id="budget-modal">
+    <form id="budget-form" class="modal-card">
+      <div class="modal-heading"><div><div class="eyebrow">НАСТРОЙКИ</div><h2>Месячный бюджет</h2></div><button class="icon-btn" type="button" data-close-modal aria-label="Закрыть">×</button></div>
+      <label class="field-label" for="budget-input">Лимит расходов, ₽</label>
+      <input class="field" id="budget-input" type="number" min="1" step="1" required>
+      <div class="modal-actions"><button class="secondary-btn" type="button" data-close-modal>Отмена</button><button class="primary-btn" type="submit">Сохранить</button></div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
